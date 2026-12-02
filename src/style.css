@@ -6,8 +6,13 @@
 
 :root {
   --blue: #0038b8;
+  --blue-on: #ffffff;
   --green: #2f6b3a;
+  --xp-green: #4caf50;
   --paper: #f7f2e4;
+  --bg-night: #1b2a1e;
+  --ink-light: #f2ecd8;
+  --hud-bg: rgba(20, 36, 22, 0.72);
   --ink: #1c2a1a;
   --muted-ink: #4a5a46;
   --gold: #d4a017;
@@ -33,8 +38,8 @@ body {
 }
 
 body {
-  background: #1b2a1e;
-  color: #f2ecd8;
+  background: var(--bg-night);
+  color: var(--ink-light);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
@@ -65,12 +70,20 @@ canvas {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(20, 36, 22, 0.72);
+  background: var(--hud-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 18px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
   pointer-events: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #hud {
+    background: var(--bg-night);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .hud-left {
@@ -81,8 +94,8 @@ canvas {
 }
 
 .badge {
-  background: #0038b8;
-  color: #fff;
+  background: var(--blue);
+  color: var(--blue-on);
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
@@ -102,9 +115,8 @@ canvas {
 .xp-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: #4caf50;
+  background: var(--xp-green);
   border-radius: 999px;
-  transition: width 0.2s;
 }
 
 .xp-text {
@@ -114,7 +126,7 @@ canvas {
   align-items: center;
   justify-content: center;
   font-size: 10px;
-  color: #fff;
+  color: var(--blue-on);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
